@@ -1,0 +1,15 @@
+# go to CLI module
+cd junior_practice/task_cli
+
+# run directly (recommended for development)
+go run .
+
+# or build and run
+go build -o taskcli .
+./taskcli --help
+
+# example usage (adjust args according to your command implementations)
+./taskcli add "Buy milk"
+./taskcli list
+./taskcli done 1
+./taskcli delete 1

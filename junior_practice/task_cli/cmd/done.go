@@ -1,0 +1,32 @@
+package cmd
+
+import (
+	"fmt"
+	"strconv"
+
+	"github.com/spf13/cobra"
+)
+
+var doneCmd = &cobra.Command{
+	Use:   "done [task ID]",
+	Short: "Mark a task as done by its ID",
+	Long:  `Mark a specific task from your to-do list as completed using its unique ID.`,
+	Args:  cobra.ExactArgs(1),
+	Run: func(cmd *cobra.Command, args []string) {
+		index, err := strconv.Atoi(args[0])
+		if err != nil || index < 1 {
+			fmt.Println("Invalid task number.")
+			return
+		}
+
+		tasks := loadTasks()
+		if index > len(tasks) {
+			fmt.Println("Task number out of range.")
+			return
+		}
+
+		tasks[index-1].Done = true
+		saveTasks(tasks)
+		fmt.Printf("Task %d marked as done.\n", index)
+	},
+}
